@@ -1,24 +1,64 @@
-# Planetas com estrela escondida (30/12/2026)
+# Exoplanets with hidden companion stars
 
-Pergunta: quais planetas em trânsito têm uma estrela companheira que o catálogo ignora, e por isso são maiores do que se diz?
+**A known planet, NGTS-31 b, orbits a star with a close companion that its discovery paper missed. The planet is probably about 6 % larger than published.**
 
-- 3.641 estrelas com planeta em trânsito achadas no Gaia DR4; 123 "sozinhas" no arquivo da NASA (sy_snum=1) têm par ligado no DR4.
-- Das 83 com nome Kepler, 68 já estavam no Furlan 2017 na mesma distância (0,12"). Kepler-565, 1964 e 1676 estão no Robo-AO IV (arXiv 1712.04454), já com raio corrigido. KOI-984 já conhecida e com diluição tratada (arXiv 2111.09668).
-- Cinco planetas cruzariam 1,7 raio (Kepler-1281, 1795, 1006, 1433, 1079 b): todas as companheiras já estavam no Furlan.
-- A diferença de brilho do Gaia (dG) NÃO serve para pares colados: abaixo de ~0,5" erra até 2,5 mag (Kepler-336: 0,17 no Gaia, 2,7 na foto; Kepler-746: 0,17 e 2,3). De 0,8 a 1,2" o erro típico é 0,04 com espalhamento 0,37. Fatores de raio de r_novo abaixo de 0,8" devem ser ignorados.
-- NGTS-31 (0,30"): foto do SOAR de 2021 não viu companheira e o artigo não corrigiu diluição. O brilho do Gaia não é confiável nessa distância, então o efeito é desconhecido.
-- Não conferido na literatura: as demais companheiras fora do Kepler (TOI, K2, WASP, CoRoT...) e se o erro de brilho já foi publicado (ver arXiv 2612.17811).
+A planet's size comes from how much starlight it blocks. If a second star hides in the same light, the planet looks
+smaller than it is. This project checks 3 641 stars with transiting planets against the resolved pairs of Gaia DR4.
 
-Scripts: cruza.py (pares), calibra.py (Gaia contra fotos; gera sobra.csv).
+![Gaia brightness fails for very close pairs](results/gaia_vs_imaging.png)
 
-Atualização: o erro de brilho em pares colados já é conhecido pela própria equipe (arXiv 2612.03650, 2612.05719: trânsitos misturados). Não é achado novo.
+## Findings
 
-## Fora do Kepler (30/12, 40 estrelas, exo.py)
-- NGTS-31 / TOI-2721: companheira CONFIRMADA. ExoFOP: SOAR 10/2021 0,3124" PA 314,5 dI=2,2; Gemini 03/2024 0,305" d832=2,33 e 0,312" d562=3,16. Gaia DR4: 0,3035", PA 314,4 (o brilho do Gaia, 0,10, está errado). O artigo (Vines et al., stae2616, seção 2.5) usa a imagem SOAR e diz que não há companheira; diluição fixada em 1. Raio 1,61 -> ~1,71 RJ (+6%) se o planeta orbita a principal; está dentro do erro publicado (0,16). Falta: refazer o raio da estrela sem a luz da outra. Busca rápida não achou correção publicada.
-- Demais: 37 mudam menos de 8%, TOI-907.01 (+17%) e TOI-5319 b (+12%) já têm a companheira no ExoFOP; não conferi se os artigos corrigiram.
-- WASP-155: Gaia dG 2,57, Gemini 5,3 a 5,5 na mesma distância. Discrepância não explicada.
-- Sem companheira no ExoFOP não prova que seja nova (WTS-2, Qatar-3, CoRoT-14, HATS-56, K2-238 não conferidos nos artigos).
+**1. NGTS-31 (TOI-2721) has a companion 0.31″ away.**
 
-## Ideias propostas em 30/12 (aguardando escolha)
-1. Planetas publicados x fotos públicas no ExoFOP (casos como NGTS-31). 2. Variáveis do Gaia DR4 dentro das manchas Fermi sem dono (pulsares "aranha"). 3. NUBASE inteiro, não só alfa. 4. Taxa de apagões. 5. NIST: tempos de vida x probabilidades de transição (novidade não checada).
-Descartadas por já feitas: buracos negros/estrelas de nêutrons por órbita (2612.15890, 2612.04279), distâncias de pulsares (2612.31509), alfa em núcleos estáveis (PLB 2026), limpeza do SuperCon.
+| Source | Separation | Direction | Brightness difference |
+|---|---|---|---|
+| SOAR speckle image, Oct 2021 ([ExoFOP](https://exofop.ipac.caltech.edu/tess/target.php?id=TOI-2721)) | 0.312″ | 314.5° | 2.2 mag (I) |
+| Gemini speckle image, Mar 2024 (ExoFOP) | 0.305″ | 314.8° | 2.33 mag (832 nm) |
+| Gaia DR4 | 0.303″ | 314.4° | not reliable this close |
+
+The [discovery paper](https://doi.org/10.1093/mnras/stae2616) states that the SOAR image shows no companion and applies
+no light correction. If the planet orbits the brighter star, its radius goes from 1.61 to about **1.71 Jupiter radii**.
+The shift is inside the published error (±0.16). It uses the I-band difference in place of the TESS and NGTS bands
+and does not redo the star's own radius. We found no published correction, after a short search.
+
+**2. Do not use Gaia DR4 brightness for pairs closer than about 0.8″.** For 84 stars the companion was already seen in
+high-resolution images, at a matching separation. The brightness difference is another matter: closer than 0.8″ it is
+typically off by 0.75 mag, and by up to 2.6 mag. Used blindly, it would inflate planet radii by up to 36 %. Beyond
+0.8″ the typical error is 0.2 mag, but 9 of 51 pairs are still off by more than 0.5 mag. The Gaia teams already
+describe blended light in close pairs ([arXiv:2612.03650](https://arxiv.org/abs/2612.03650)).
+
+**3. No new surprise among Kepler planets.** 123 stars listed as single in the NASA Exoplanet Archive have a bound
+companion in Gaia DR4. Of the 83 with Kepler names, 68 were already imaged by 2017. The three strongest cases left
+(Kepler-565, 1964, 1676) were published in 2018.
+
+## Find what you need
+
+| You want | Go to |
+|---|---|
+| Is my planet's star in a pair? | [`results/companions.csv`](results/companions.csv), 247 planets |
+| How much would the radius change? | column `radius_factor_if_undiluted`, blank where Gaia brightness is unreliable |
+
+`radius_factor_if_undiluted` assumes that the planet orbits the brighter star and that the published radius ignored the
+companion. **Many papers did correct for it, so check before using it.** `archive_star_count` is the number of stars
+in the NASA archive.
+
+## Reproduce
+
+Scripts in `code/`, run from the repository root in this order: `prep.py` (star lists), `tapf.sh` (Gaia archive queries),
+`cruza.py` (match), `calibra.py` (comparison with images), `lista.py`, `exo.py` (ExoFOP), `publica.py` (clean table),
+`figura.py`. Inputs go in `dados/`. Comments are in Portuguese.
+
+Data: Gaia DR4, NASA Exoplanet Archive, ExoFOP, Furlan et al. 2017 ([arXiv:1612.02392](https://arxiv.org/abs/1612.02392)),
+Ziegler et al. 2018 ([arXiv:1712.04454](https://arxiv.org/abs/1712.04454)).
+
+## Limits
+
+- Independent work, not peer reviewed.
+- Outside Kepler, most companions were not checked against the discovery papers.
+- Column `gaia_brightness_reliable` only means "0.8″ or wider". Outliers remain.
+- WASP-155: Gaia and Gemini differ by ~3 mag for the companion at 2.9″. Unexplained.
+
+## Cite and reuse
+
+See [CITATION.cff](CITATION.cff). Code under the [MIT licence](LICENSE). Please also cite the data sources above.

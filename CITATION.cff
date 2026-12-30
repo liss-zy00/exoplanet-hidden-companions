@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Exoplanets with hidden companion stars in Gaia DR4"
+message: "If you use this work, please cite this repository and the data sources listed in the README."
+type: software
+authors:
+  - alias: Lizzy
+repository-code: "https://github.com/liss-zy00/exoplanet-hidden-companions"
+license: MIT
+date-released: 2026-12-30

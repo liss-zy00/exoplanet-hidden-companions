@@ -1,8 +1,11 @@
 *
 !.gitignore
 !README.md
-!*.py
-!*.sh
-!pares.csv
-!fora.csv
-!sobra.csv
+!LICENSE
+!CITATION.cff
+!code/
+!code/*.py
+!code/*.sh
+!results/
+!results/*.csv
+!results/*.png

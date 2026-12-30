@@ -1,8 +1,8 @@
 import pandas as pd,json,subprocess,urllib.parse,os
 from concurrent.futures import ThreadPoolExecutor
-s=pd.read_csv('fora.csv',dtype={'dr3':str})
+s=pd.read_csv('dados/fora.csv',dtype={'dr3':str})
 def g(h):
-    o='exo/'+h.replace(' ','_')+'.json'
+    o='dados/exo/'+h.replace(' ','_')+'.json'
     if not os.path.exists(o):
         subprocess.run(['curl','-sL','-m','25','-o',o,'https://exofop.ipac.caltech.edu/tess/target.php?id='+urllib.parse.quote(h)+'&json'])
     try: return h,json.load(open(o,encoding='utf-8'))
