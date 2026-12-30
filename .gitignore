@@ -1,0 +1,8 @@
+*
+!.gitignore
+!README.md
+!*.py
+!*.sh
+!pares.csv
+!fora.csv
+!sobra.csv
