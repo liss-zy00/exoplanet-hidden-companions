@@ -1,6 +1,6 @@
 # Exoplanets with hidden companion stars
 
-**A known planet, NGTS-31 b, orbits a star with a close companion that its discovery paper missed. The planet is probably about 6 % larger than published.**
+**Two known planets, NGTS-31 b and Qatar-3 b, orbit stars with a close companion that their discovery papers do not mention. The planets are probably about 6 % and 5 % larger than published.**
 
 A planet's size comes from how much starlight it blocks. If a second star hides in the same light, the planet looks
 smaller than it is. This project checks 3 641 stars with transiting planets against the resolved pairs of Gaia DR4.
@@ -22,13 +22,19 @@ no light correction. If the planet orbits the brighter star, its radius goes fro
 The shift is inside the published error (±0.16). It uses the I-band difference in place of the TESS and NGTS bands
 and does not redo the star's own radius. We found no published correction, after a short search.
 
-**2. Do not use Gaia DR4 brightness for pairs closer than about 0.8″.** For 84 stars the companion was already seen in
+**2. Qatar-3 has a companion 1.26″ away.** Gaia DR4 resolves it, 2.49 mag fainter (G) and about 760 au from the star.
+The [discovery paper](https://arxiv.org/abs/1606.06882) does not mention it. Its transits were taken with defocused telescopes, so
+the light of both stars was very likely measured together. If the planet orbits the brighter star, its radius goes from 1.096 to about
+**1.15 Jupiter radii**. This is inside the published error (±0.14). It uses Gaia's G band in place of the bands of the
+transits. On 31 December 2026 the NASA Exoplanet Archive listed the star as single, and we found no published correction.
+
+**3. Do not use Gaia DR4 brightness for pairs closer than about 0.8″.** For 84 stars the companion was already seen in
 high-resolution images, at a matching separation. The brightness difference is another matter: closer than 0.8″ it is
 typically off by 0.75 mag, and by up to 2.6 mag. Used blindly, it would inflate planet radii by up to 36 %. Beyond
 0.8″ the typical error is 0.2 mag, but 9 of 51 pairs are still off by more than 0.5 mag. The Gaia teams already
 describe blended light in close pairs ([arXiv:2612.03650](https://arxiv.org/abs/2612.03650)).
 
-**3. No new surprise among Kepler planets.** 123 stars listed as single in the NASA Exoplanet Archive have a bound
+**4. No new surprise among Kepler planets.** 123 stars listed as single in the NASA Exoplanet Archive have a bound
 companion in Gaia DR4. Of the 83 with Kepler names, 68 were already imaged by 2017. The three strongest cases left
 (Kepler-565, 1964, 1676) were published in 2018.
 
@@ -55,7 +61,9 @@ Ziegler et al. 2018 ([arXiv:1712.04454](https://arxiv.org/abs/1712.04454)).
 ## Limits
 
 - Independent work, not peer reviewed.
-- Outside Kepler, most companions were not checked against the discovery papers.
+- Outside Kepler, 40 stars listed as single have a companion here. We looked further only at the 12 systems where it could change the radius by 2 % or more.
+  Besides the two above, the papers of K2-238, WTS-2 and CoRoT-14 already include the companion. For CoRoT-11, WASP-155, TOI-128, TOI-907, TOI-5319 and Kepler-460
+  the companion is listed in ExoFOP, but we did not check whether the published radius includes it. TOI-5926 was not checked.
 - Column `gaia_brightness_reliable` only means "0.8″ or wider". Outliers remain.
 - WASP-155: Gaia and Gemini differ by ~3 mag for the companion at 2.9″. Unexplained.
 
