@@ -62,7 +62,7 @@ Ziegler et al. 2018 ([arXiv:1712.04454](https://arxiv.org/abs/1712.04454)).
 
 - Independent work, not peer reviewed.
 - Outside Kepler, 40 stars listed as single have a companion here. We looked further only at the 12 systems where it could change the radius by 2 % or more.
-  Besides the two above, the papers of K2-238, WTS-2 and CoRoT-14 already include the companion. For CoRoT-11, WASP-155, TOI-128, TOI-907, TOI-5319 and Kepler-460
+  Besides the two above, the papers of K2-238, WTS-2, CoRoT-11, CoRoT-14 and WASP-155 already include the companion. For TOI-128, TOI-907, TOI-5319 and Kepler-460
   the companion is listed in ExoFOP, but we did not check whether the published radius includes it. TOI-5926 was not checked.
 - Column `gaia_brightness_reliable` only means "0.8″ or wider". Outliers remain.
 - WASP-155: Gaia and Gemini differ by ~3 mag for the companion at 2.9″. Unexplained.
